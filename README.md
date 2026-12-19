@@ -8,7 +8,7 @@
 
 <br>
 
-<img width="220" alt="QR Code vers l'application Abaque de Soudure" src="./qrcode.png" />
+<img width="220" alt="QR Code vers l'application Abaque de Soudure" src="./qrcode.svg" />
 
 *Scannez ce QR Code pour ouvrir l'outil directement sur votre mobile à l'atelier.*
 
@@ -70,7 +70,7 @@ Les suggestions d'amélioration, ajouts de matériaux ou corrections sont les bi
       <h3>TIG • MIG • MAG • MMA</h3>
       <p><b>Trouvez vos réglages d'intensité et diagnostiquez vos cordons en quelques secondes.</b></p>
       <br>
-      <img width="300" alt="QR Code Atelier Abaque de Soudure" src="./qrcode.png" />
+      <img width="300" alt="QR Code Atelier Abaque de Soudure" src="./qrcode.svg" />
       <br><br>
       <p>📱 <b>Scannez avec l'appareil photo de votre téléphone</b></p>
       <code>https://github.io</code>
