@@ -73,7 +73,7 @@ Les suggestions d'amélioration, ajouts de matériaux ou corrections sont les bi
       <img width="300" alt="QR Code Atelier Abaque de Soudure" src="./qrcode.svg" />
       <br><br>
       <p>📱 <b>Scannez avec l'appareil photo de votre téléphone</b></p>
-      <code>https://github.io</code>
+      <code>(https://sertarienpourrien-art.github.io/abaque-soudure/)</code>
       <br><br>
     </td>
   </tr>
