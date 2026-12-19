@@ -37,7 +37,7 @@
 
 Aucune installation n'est requise. L'application est hébergée directement via GitHub Pages :
 
-1. Rendez-vous sur **[sertarienpourrien-art.github.io/abaque-soudure](https://github.io)** (ou scannez le QR code en haut de page).
+1. Rendez-vous sur **(https://sertarienpourrien-art.github.io/abaque-soudure/)** (ou scannez le QR code en haut de page).
 2. Choisissez votre procédé de soudage.
 3. Renseignez les caractéristiques de votre pièce (matériau, épaisseur, diamètre).
 4. Consultez les réglages suggérés avant de lancer votre essai.
