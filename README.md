@@ -4,7 +4,7 @@
 
 **Calculateur de réglages et outil d'aide au diagnostic pour la soudure TIG, MIG, MAG et MMA.**
 
-[🌐 Accéder à l'application en ligne](sertarienpourrien-art.github.io/abaque-soudure)
+[🌐 Accéder à l'application en ligne]([sertarienpourrien-art.github.io/abaque-soudure](https://github.io/))
 
 <br>
 
