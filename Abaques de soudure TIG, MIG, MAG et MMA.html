@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abaques de soudure TIG, MIG, MAG et MMA</title>
+<meta name="claude:search" content="Abaques de soudure interactifs, avec un onglet par procédé : TIG, MIG, MAG et MMA. On choisit le matériau et l’épaisseur de la tôle pour obtenir l’intensité, le fil ou l’électrode, la tension et le débit de gaz, puis une aide pour analyser les défauts. Palette acier et bleu arc, avec un tableau de référence. Aussi appelé tableau de réglages TIG ou GTAW.">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#17202a;--mute:#5b6773;--line:#d3d9df;--arc:#2f5bd8;--arc-soft:#dbe5fb;--hot:#c4561a;--bar:#e3e8ed;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161b;--panel:#1b2128;--ink:#e8edf2;--mute:#97a3b0;--line:#2e3742;--arc:#7ea6ff;--arc-soft:#22314f;--hot:#ff8f55;--bar:#262e37}}
+:root[data-theme="dark"]{--bg:#12161b;--panel:#1b2128;--ink:#e8edf2;--mute:#97a3b0;--line:#2e3742;--arc:#7ea6ff;--arc-soft:#22314f;--hot:#ff8f55;--bar:#262e37}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow","Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 clamp(1.7rem,6vw,2.4rem)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:8px 0 4px;letter-spacing:.01em}
+.sub{color:var(--mute);margin:0 0 20px;max-width:60ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px}
+label{font-weight:600;display:block;margin-bottom:8px}
+.mats{display:flex;gap:8px;flex-wrap:wrap}
+.mats button{flex:1 1 90px;padding:10px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;font:inherit;cursor:pointer}
+.mats button[aria-pressed="true"]{background:var(--arc);color:#fff;border-color:var(--arc)}
+.mats button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.thick{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px}
+.thick output{font:700 2rem/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--arc)}
+input[type=range]{width:100%;accent-color:var(--arc);margin:10px 0 0}
+.gauge{margin:6px 0 4px}
+.gauge .track{position:relative;height:30px;background:var(--bar);border-radius:3px;overflow:hidden}
+.gauge .fill{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--arc),var(--hot));transition:left .2s,width .2s}
+.gauge .ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:.8rem;margin-top:4px}
+.big{font:700 clamp(2rem,9vw,3rem)/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.big small{font-size:1rem;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.grid div{border-top:3px solid var(--arc);padding-top:6px}
+.grid span{display:block;color:var(--mute);font-size:.88rem}
+.grid b{font-size:1.15rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+tr.on td{background:var(--arc-soft);font-weight:600}
+.note{color:var(--mute);font-size:.88rem}
+.tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1;padding:10px 0;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);font:700 1.3rem "Barlow Condensed","Arial Narrow",sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--arc);border-bottom-color:var(--arc)}
+.tabs button:focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
+.exbtn,.ld{padding:10px 12px;border:1px solid var(--arc);background:transparent;color:var(--arc);border-radius:4px;font:600 1rem inherit;font-family:inherit;cursor:pointer}
+.exbtn{width:100%;margin:0 0 16px}
+#dvis svg{width:100%;max-width:440px;display:block;margin:12px 0 4px}
+.pl{fill:var(--bar);stroke:var(--mute)}
+.wd{fill:var(--arc-soft);stroke:var(--arc);stroke-width:1.5}
+.df{fill:var(--hot)}
+.dk{fill:var(--ink)}
+.dl{fill:none;stroke:var(--hot);stroke-width:2}
+.dl2{fill:none;stroke:var(--mute);stroke-dasharray:4 3}
+.exbtn[aria-expanded="true"]{background:var(--arc);color:var(--bg)}
+.exbtn:focus-visible,.ld:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.ld{margin-top:12px}
+.ex{border-top:1px solid var(--line);padding:10px 0}
+.ex:first-of-type{border-top:0}
+.ex summary{cursor:pointer;font-weight:600}
+.ex p{margin:10px 0 0}
+.ex h4{margin:12px 0 4px;color:var(--arc);font:700 1.05rem "Barlow Condensed","Arial Narrow",sans-serif}
+.ex ol,.ex ul{margin:0;padding-left:20px}
+.ex li{margin-bottom:4px}
+.sw{display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1px solid var(--mute);margin-right:4px;vertical-align:-1px}
+.mats button small{display:block;font-size:.75rem;opacity:.85}
+.verdict{margin:12px 0 0;padding:8px 10px;border-left:4px solid var(--arc);background:var(--arc-soft)}
+.verdict.warn{border-left-color:var(--hot)}
+select{width:100%;padding:10px 12px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px}
+select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.def h3{font:700 1.2rem/1.2 "Barlow Condensed","Arial Narrow",sans-serif;margin:16px 0 6px}
+.def h3.fix{color:var(--arc)}
+.def p{margin:0 0 8px;color:var(--mute)}
+.def ul{margin:0;padding-left:20px}
+.def li{margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){.gauge .fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Abaques de soudure</h1>
+<p class="sub">Choisissez le procédé, le matériau et l’épaisseur : l’abaque donne l’intensité et les réglages de départ.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<button type="button" class="exbtn" id="exbtn" aria-expanded="false" aria-controls="expanel">Exercices d’apprentissage</button>
+<section class="panel" id="expanel" hidden><div id="exlist"></div></section>
+
+<section class="panel">
+<label id="ml">Matériau</label>
+<div class="mats" role="group" aria-labelledby="ml" id="mats"></div>
+<label id="dl" style="margin-top:16px">Diamètre</label>
+<div class="mats" role="group" aria-labelledby="dl" id="dia"></div>
+<div class="thick"><label for="t" style="margin:0">Épaisseur de la tôle</label><output id="tv" for="t"></output></div>
+<input type="range" id="t" min="0.5" max="6" step="0.5" value="2">
+</section>
+
+<section class="panel" aria-live="polite">
+<div class="big"><span id="amps"></span> <small>A</small></div>
+<div class="gauge"><div class="track"><div class="fill" id="fill"></div></div>
+<div class="ticks" id="ticks"></div></div>
+<p class="verdict" id="verdict"></p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="panel">
+<label id="tl">Tableau complet</label>
+<div class="tablewrap"><table aria-labelledby="tl"><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel def">
+<label for="df">Analyse des défauts : qu’observez-vous sur le cordon ?</label>
+<select id="df"></select>
+<a class="ld" id="dvph" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;margin-top:12px">Voir des photos de ce défaut</a>
+<div id="dres" aria-live="polite"></div>
+</section>
+<p class="note">Valeurs indicatives pour une soudure à plat en bout à bout, à ajuster selon la position, la préparation des bords, l’assemblage et la vitesse d’exécution. Faites toujours un essai sur chute.</p>
+</main>
+<script>
+// [épaisseur, Amin, Amax, électrode, baguette, argonMin, argonMax, buse]
+var D={
+acier:{n:"Acier",cur:"DC− (électrode négative)",el:"<span class='sw' style='background:#8f969c'></span>WC20 (gris) ou <span class='sw' style='background:#2f6fe0'></span>WL20 (bleu), affûtée en pointe",pre:"Dégraisser, brosser, meuler la calamine",k:1,
+r:[[.5,20,40,1,1,5,6,"n° 4 (6 mm)"],[1,30,60,1,1.6,6,7,"n° 4 (6 mm)"],[1.5,50,80,1.6,1.6,6,8,"n° 5 (8 mm)"],[2,70,110,1.6,2,7,8,"n° 5 (8 mm)"],[3,100,150,2.4,2.4,8,10,"n° 6 (10 mm)"],[4,130,180,2.4,3.2,8,10,"n° 6 (10 mm)"],[5,160,210,3.2,3.2,9,12,"n° 7 (11 mm)"],[6,180,240,3.2,3.2,10,12,"n° 7 (11 mm)"]]},
+inox:{n:"Inox",cur:"DC− (électrode négative)",el:"<span class='sw' style='background:#8f969c'></span>WC20 (gris) ou <span class='sw' style='background:#2f6fe0'></span>WL20 (bleu), affûtée en pointe",pre:"Dégraisser à l’acétone, brosse inox dédiée, gaz de protection envers conseillé",k:.9,
+r:[[.5,18,35,1,1,5,6,"n° 4 (6 mm)"],[1,28,55,1,1.6,6,7,"n° 4 (6 mm)"],[1.5,45,72,1.6,1.6,6,8,"n° 5 (8 mm)"],[2,62,100,1.6,2,7,8,"n° 5 (8 mm)"],[3,90,135,2.4,2.4,8,10,"n° 6 (10 mm)"],[4,115,160,2.4,3.2,8,10,"n° 6 (10 mm)"],[5,145,190,3.2,3.2,9,12,"n° 7 (11 mm)"],[6,165,215,3.2,3.2,10,12,"n° 7 (11 mm)"]]},
+alu:{n:"Aluminium",cur:"AC (alternatif), balance 65–75 % pénétration",el:"<span class='sw' style='background:#fff'></span>WZ8 (blanc), <span class='sw' style='background:#d4a017'></span>WL15 (or) ou <span class='sw' style='background:#8f969c'></span>WC20 (gris), bout arrondi",pre:"Brosse inox dédiée, dégraisser, retirer l’alumine juste avant",k:1,
+r:[[.5,25,45,1.6,1.6,6,8,"n° 6 (10 mm)"],[1,40,70,1.6,1.6,6,8,"n° 6 (10 mm)"],[1.5,60,90,1.6,2,7,9,"n° 6 (10 mm)"],[2,80,120,2.4,2.4,8,10,"n° 7 (11 mm)"],[3,110,160,2.4,3.2,9,12,"n° 7 (11 mm)"],[4,140,200,3.2,3.2,10,14,"n° 8 (12 mm)"],[5,170,240,3.2,4,12,15,"n° 8 (12 mm)"],[6,200,280,4,4,12,16,"n° 8 (12 mm)"]]}};
+var mat="acier",$=function(i){return document.getElementById(i)};
+function nearest(r,t){var b=r[0];r.forEach(function(x){if(Math.abs(x[0]-t)<Math.abs(b[0]-t))b=x});return b}
+function lerp(r,t,i){if(t<=r[0][0])return r[0][i];for(var k=1;k<r.length;k++){if(t<=r[k][0]){var a=r[k-1],b=r[k],f=(t-a[0])/(b[0]-a[0]);return a[i]+(b[i]-a[i])*f}}return r[r.length-1][i]}
+var F=[
+["Porosités (petits trous, bulles)","Les gaz s’échappent du bain : la protection n’est pas assez efficace ou la pièce est polluée.",["Débit d’argon trop faible ou trop fort (turbulences)","Courant d’air dans l’atelier","Pièce ou baguette grasse, humide ou oxydée","Fuite sur le tuyau, le détendeur ou la torche","Buse obstruée ou trop petite, torche trop inclinée"],["Régler le débit selon l’abaque et couper les courants d’air","Dégraisser et brosser la pièce et la baguette","Contrôler les raccords, le tuyau et les joints de torche","Nettoyer la buse, essayer une lentille de gaz","Tenir la torche presque perpendiculaire, arc court"]],
+["Cordon noir, gris ou très coloré (inox)","Le métal chaud a été en contact avec l’air.",["Post-gaz trop court : le bain refroidit sans protection","Trop de chaleur, vitesse trop lente","Pas de gaz de protection à l’envers du joint (inox)","Baguette retirée du flux de gaz entre deux touches"],["Allonger le post-gaz (repère : environ 1 s pour 10 A)","Baisser l’intensité ou avancer plus vite","Protéger l’envers du joint avec de l’argon sur l’inox","Garder le bout de la baguette dans la zone de gaz"]],
+["Inclusions de tungstène","Des particules de l’électrode sont tombées dans le bain, visibles à la radio ou à l’usinage.",["Électrode qui touche le bain ou la baguette","Intensité trop forte pour le diamètre d’électrode","Électrode ébréchée ou mal affûtée","Amorçage par grattage sur la pièce"],["Garder un arc court sans contact","Passer à une électrode de diamètre supérieur (voir abaque)","Réaffûter dans le sens de la longueur","Amorcer en HF ou en lift arc"]],
+["Manque de pénétration ou collage","Le métal n’est pas fondu sur toute l’épaisseur du joint.",["Intensité trop faible","Vitesse d’avance trop rapide","Chanfrein trop fermé ou jeu insuffisant","Arc trop long"],["Augmenter l’intensité (voir abaque)","Ralentir et suivre le bain","Ouvrir le chanfrein ou prévoir un jeu","Raccourcir l’arc"]],
+["Caniveau (morsure sur les bords)","Une rainure se forme le long du cordon, au pied de la soudure.",["Intensité trop élevée","Arc trop long","Torche mal orientée ou trop près d’un bord","Apport insuffisant sur les côtés"],["Réduire l’intensité","Raccourcir l’arc","Centrer la torche sur le joint","Marquer une courte pause sur les bords pour apporter du métal"]],
+["Perçage ou effondrement du bain","Le bain tombe ou la tôle se perce.",["Trop de chaleur pour l’épaisseur","Avance trop lente","Jeu trop grand entre les pièces","Tôle fine sans support"],["Baisser l’intensité ou doser à la pédale","Avancer plus vite","Réduire le jeu et pointer plus souvent","Utiliser un support en cuivre ou en aluminium, ou le mode pulsé"]],
+["Fissures","Fissure dans le cordon ou dans le cratère de fin.",["Refroidissement trop rapide","Cratère de fin de cordon non rempli","Baguette inadaptée au métal de base (par exemple sur certains alliages d’aluminium)","Bridage excessif ou pièce épaisse froide","Pièce polluée"],["Utiliser la décroissance de courant en fin de cordon","Choisir la baguette recommandée pour l’alliage","Préchauffer les pièces épaisses","Réduire le bridage","Nettoyer soigneusement les surfaces"]],
+["Arc instable ou qui dévie","L’arc vacille, se déplace ou s’éteint.",["Électrode contaminée ou émoussée","Mauvais contact de la pince de masse","Soufflage magnétique","Arc trop long","Aluminium : électrode ou réglage AC inadapté"],["Réaffûter l’électrode","Nettoyer le point de masse et serrer la pince","Déplacer la masse ou changer son côté","Raccourcir l’arc","Vérifier le type d’électrode et la balance AC"]],
+["Électrode qui fond ou qui noircit","La pointe se déforme, s’oxyde ou se salit.",["Contact avec le bain ou la baguette","Post-gaz insuffisant","Intensité trop forte pour le diamètre","Polarité inversée en courant continu"],["Casser le bout sale puis réaffûter","Allonger le post-gaz","Augmenter le diamètre de l’électrode","Brancher la torche sur le pôle moins en DC"]],
+["Déformation de la pièce","La tôle gauchit après soudage.",["Trop d’apport de chaleur","Soudage continu sur une seule zone","Pièce mal bridée ou peu pointée"],["Avancer plus vite avec une intensité plus adaptée, ou souder en pulsé","Alterner les zones de soudage","Pointer plus souvent et brider les pièces"]]
+];
+var S=$("df");
+function li(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function showDef(){var f=FD[pr][S.value];showVis(f[0]);$("dres").innerHTML="<p>"+f[1]+"</p><h3>Causes probables</h3>"+li(f[2])+"<h3 class=\"fix\">Corrections</h3>"+li(f[3])}
+S.onchange=showDef;
+var FM=[
+['Porosités','Des trous ou des bulles apparaissent dans le cordon.',['Débit de gaz trop faible, trop fort, ou courant d’air','Buse encombrée de projections','Pièce rouillée, grasse ou peinte','Fil humide ou oxydé (surtout l’aluminium)'],['Régler le débit selon l’abaque et protéger du vent','Nettoyer ou changer la buse','Brosser et dégraisser la pièce','Changer le fil ou le stocker au sec']],
+['Projections excessives','Des billes de métal se collent autour du cordon.',['Tension mal réglée par rapport à la vitesse de fil','Extension du fil trop longue','Gaz trop riche en CO₂','Mauvais contact de masse'],['Régler tension et vitesse de fil ensemble','Garder 10 à 15 mm d’extension','Prendre un mélange moins riche en CO₂','Nettoyer le point de masse et serrer la pince']],
+['Manque de fusion ou de pénétration','Le cordon est posé sur la pièce sans fondre le métal de base.',['Intensité ou tension trop faible','Avance trop rapide','Torche mal orientée, loin du pied de joint','Chanfrein trop fermé'],['Monter l’intensité (voir abaque)','Ralentir','Viser le pied du joint avec le bon angle','Ouvrir le chanfrein ou laisser un jeu']],
+['Caniveau','Une rainure longe le cordon.',['Tension trop élevée','Avance trop rapide','Torche trop inclinée','Oscillation trop large'],['Baisser la tension','Ralentir un peu','Rester proche de la perpendiculaire (10 à 15°)','Marquer une pause sur les bords']],
+['Cordon bombé et étroit','Le métal s’empile au lieu de mouiller les bords.',['Tension trop faible','Vitesse de fil trop élevée','Avance trop lente','Pièce froide'],['Augmenter la tension','Réduire la vitesse de fil','Avancer plus vite','Préchauffer les pièces épaisses']],
+['Fil qui bourre, arc irrégulier','Le fil patine, s’arrête ou l’arc claque.',['Gaine ou tube contact usé ou de mauvais diamètre','Galets mal serrés ou inadaptés','Fil rouillé ou mal bobiné','Câble de torche trop plié (aluminium)'],['Changer la gaine et le tube contact','Régler la pression des galets','Remplacer la bobine','Dérouler le câble, gaine téflon pour l’aluminium']],
+['Perçage ou effondrement du bain','Le bain tombe ou la tôle se perce.',['Trop de chaleur pour l’épaisseur','Avance trop lente','Jeu trop grand'],['Baisser tension et vitesse de fil','Avancer plus vite ou souder par points','Réduire le jeu, mettre un support en cuivre']]
+];
+var FA=[
+['Porosités','Petits trous ou piqûres dans le cordon.',['Électrode humide (surtout basique)','Arc trop long','Courant trop fort','Pièce rouillée, grasse ou peinte'],['Étuver les basiques et les garder au sec','Garder un arc court','Réduire le courant','Nettoyer la zone de soudure']],
+['Inclusions de laitier','Du laitier reste piégé dans le cordon.',['Laitier mal piqué entre les passes','Avance trop lente, laitier devant l’arc','Mauvais angle d’électrode','Passes trop concaves'],['Piquer et brosser à chaque passe','Avancer à vitesse régulière','Incliner l’électrode de 10 à 20° dans le sens d’avance','Faire des passes plus plates']],
+['Manque de pénétration ou collage','Le fond du joint n’est pas fondu.',['Courant trop faible','Électrode trop grosse pour le joint','Avance trop rapide','Chanfrein ou jeu insuffisant'],['Augmenter le courant (voir abaque)','Prendre un diamètre plus petit pour la passe de fond','Ralentir','Ouvrir le chanfrein ou laisser un jeu']],
+['Caniveau','Une rainure longe le cordon.',['Courant trop fort','Arc trop long','Balayage trop large','Électrode trop inclinée'],['Baisser le courant','Raccourcir l’arc','Marquer une pause sur les bords','Redresser l’électrode']],
+['Électrode qui colle ou amorçage difficile','L’électrode se soude à la pièce ou l’arc ne s’établit pas.',['Courant trop faible','Électrode humide ou enrobage abîmé','Mauvais contact de masse','Geste d’amorçage trop mou'],['Augmenter le courant','Changer ou sécher l’électrode','Nettoyer et serrer la masse','Frotter d’un geste vif, puis relever']],
+['Projections','Des gouttes de métal sont projetées autour du cordon.',['Arc trop long','Courant trop fort','Soufflage magnétique','Électrode humide'],['Raccourcir l’arc','Baisser le courant','Déplacer la masse ou incliner l’électrode','Sécher l’électrode']],
+['Fissures','Une fissure apparaît dans le cordon ou le cratère.',['Électrode humide ou inadaptée (hydrogène)','Refroidissement trop rapide d’une pièce épaisse','Bridage excessif','Cratère non rempli'],['Utiliser une électrode basique sèche','Préchauffer les pièces épaisses','Réduire le bridage','Revenir un instant sur le cratère avant de couper l’arc']],
+['Électrode qui rougit','L’enrobage chauffe ou brûle avant la fin.',['Courant trop fort','Pince mal serrée ou contact sale'],['Baisser le courant','Nettoyer la pince et serrer le contact']]
+];
+var pr='tig',FD={tig:F,mig:FM,mag:FM,mma:FA};
+function f1(x){return String(x).replace('.',',')}
+function sc(r,k){return r.map(function(x){return [x[0],Math.round(x[1]*k),Math.round(x[2]*k)].concat(x.slice(3))})}
+var H=['Fil','Tension','Vitesse du fil','Débit de gaz'];
+var MS=[[1,50,90,'Ø 0,8 mm','16 – 18 V','3 – 5 m/min','10 – 12 L/min'],[2,90,130,'Ø 0,8 mm','18 – 20 V','5 – 7 m/min','12 – 14 L/min'],[3,120,170,'Ø 1,0 mm','19 – 22 V','5 – 7 m/min','12 – 15 L/min'],[4,150,200,'Ø 1,0 mm','20 – 23 V','6 – 8 m/min','12 – 15 L/min'],[5,180,230,'Ø 1,2 mm','21 – 25 V','4 – 6 m/min','14 – 16 L/min'],[6,200,260,'Ø 1,2 mm','22 – 26 V','5 – 7 m/min','14 – 16 L/min'],[8,240,300,'Ø 1,2 mm','24 – 28 V','6 – 8 m/min','15 – 18 L/min'],[10,280,340,'Ø 1,2 mm','26 – 30 V','7 – 9 m/min','16 – 18 L/min']];
+var MA=[[2,70,110,'Ø 1,0 mm','16 – 18 V','5 – 8 m/min','12 – 14 L/min'],[3,110,150,'Ø 1,0 mm','17 – 20 V','7 – 9 m/min','14 – 16 L/min'],[4,140,190,'Ø 1,2 mm','19 – 22 V','6 – 8 m/min','14 – 16 L/min'],[5,170,220,'Ø 1,2 mm','20 – 23 V','7 – 9 m/min','15 – 18 L/min'],[6,200,250,'Ø 1,2 mm','21 – 24 V','8 – 10 m/min','16 – 18 L/min'],[8,240,300,'Ø 1,6 mm','23 – 26 V','6 – 8 m/min','18 – 20 L/min'],[10,280,340,'Ø 1,6 mm','24 – 27 V','7 – 9 m/min','18 – 22 L/min']];
+var MR=[[2,40,65,'Ø 2,0 mm','1'],[3,60,100,'Ø 2,5 mm','1'],[4,90,130,'Ø 3,2 mm','1 à 2'],[5,100,140,'Ø 3,2 mm','2'],[6,130,180,'Ø 4,0 mm','2 à 3'],[8,160,210,'Ø 4,0 mm','3 à 4'],[10,190,250,'Ø 5,0 mm','4 à 6']];
+var P={
+tig:{n:'TIG',gm:300,a:[.5,6,.5,2],h:['Électrode','Baguette','Débit d’argon','Buse'],m:{}},
+mig:{n:'MIG',gm:360,a:[2,10,1,4],h:H,m:{alu:{n:'Aluminium',r:MA,i:[['Polarité','DC+ (fil au +)'],['Fil et gaz','ER5356 ou ER4043, argon pur'],['Préparation','Brosser l’alumine, gaine téflon ou torche push-pull']]}}},
+mag:{n:'MAG',gm:360,a:[1,10,1,3],h:H,m:{acier:{n:'Acier',r:MS,i:[['Polarité','DC+ (fil au +)'],['Fil et gaz','ER70S-6, argon + 18 % CO₂'],['Extension du fil','10 à 15 mm']]},inox:{n:'Inox',r:sc(MS,.9),i:[['Polarité','DC+ (fil au +)'],['Fil et gaz','ER316L, argon + 2 % CO₂'],['Préparation','Dégraisser, brosse inox dédiée']]}}},
+mma:{n:'MMA',gm:300,a:[2,10,1,4],h:['Électrode','Passes'],m:{rutile:{n:'Rutile',r:MR,i:[['Polarité','AC ou DC'],['Séchage','Aucun en général'],['Usage','Tôle fine, soudure facile']]},basique:{n:'Basique',r:sc(MR,1.05),i:[['Polarité','DC+ (électrode au +)'],['Séchage','Étuver (environ 300 °C) avant usage'],['Usage','Pièces épaisses, structures']]},inox:{n:'Inox',r:sc(MR,.85),i:[['Polarité','DC+ (électrode au +)'],['Électrode','E316L ou E308L, enrobage sec'],['Préparation','Dégraisser, passes courtes']]}}}};
+Object.keys(D).forEach(function(k){P.tig.m[k]={n:D[k].n,r:D[k].r.map(function(x){return [x[0],x[1],x[2],'Ø '+f1(x[3])+' mm','Ø '+f1(x[4])+' mm',x[5]+' – '+x[6]+' L/min',x[7]]}),i:[['Courant',D[k].cur],['Type d’électrode',D[k].el],['Préparation',D[k].pre]]}});
+var dsel=null;
+// plages de courant utilisables par diamètre : [Ø, Amin, Amax]
+var DT=[[1,10,75],[1.6,40,150],[2.4,80,250],[3.2,150,350]],DTA=[[1.6,25,100],[2.4,70,160],[3.2,140,220],[4,200,300]],DW=[[.8,40,180],[1,70,250],[1.2,100,350],[1.6,150,450]],DA=[[1,60,200],[1.2,100,300],[1.6,150,400]],DM=[[1.6,25,50],[2,40,70],[2.5,60,100],[3.2,90,140],[4,130,190],[5,180,260],[6,230,330]];
+P.tig.m.acier.dm=DT;P.tig.m.inox.dm=DT;P.tig.m.alu.dm=DTA;
+P.mig.m.alu.dm=DA;P.mag.m.acier.dm=DW;P.mag.m.inox.dm=DW;P.mag.m.inox.k=.9;
+P.mma.m.rutile.dm=DM;P.mma.m.basique.dm=DM;P.mma.m.basique.k=1.05;P.mma.m.inox.dm=DM;P.mma.m.inox.k=.85;
+P.tig.dl='Diamètre de l’électrode tungstène';P.mig.dl=P.mag.dl='Diamètre du fil';P.mma.dl='Diamètre de l’électrode';
+function draw(){
+var p=P[pr],d=p.m[mat],t=parseFloat($('t').value),n=nearest(d.r,t),k=d.k||1;
+var lo=Math.round(lerp(d.r,t,1)),hi=Math.round(lerp(d.r,t,2));
+var rec=parseFloat(String(n[3]).replace(/[^\d,]/g,'').replace(',','.'));
+var s=dsel||rec,sel=d.dm.filter(function(x){return x[0]===s})[0]||d.dm.filter(function(x){return x[0]===rec})[0],cells=n.slice(3),v='',warn=false;
+if(s!==rec){
+var a=Math.round(sel[1]*k),b=Math.round(sel[2]*k),l2=Math.max(lo,a),h2=Math.min(hi,b);
+cells[0]='Ø '+f1(s)+' mm';
+if(pr==='mig'||pr==='mag'){var q=Math.pow(rec/s,2);cells[2]='≈ '+String(cells[2]).replace(/\d+(,\d+)?/g,function(m){return f1(Math.round(parseFloat(m.replace(',','.'))*q*10)/10)})}
+if(l2<=h2){lo=l2;hi=h2;v=(s<rec?'Plus petit que le conseillé : arc plus concentré, mais plage de courant réduite et risque de surchauffe. ':'Plus gros que le conseillé : arc plus stable et cordon plus large, mais amorçage plus difficile à faible intensité. ')+'Réglez entre '+lo+' et '+hi+' A.'}
+else{warn=true;v=hi<a?'Trop gros pour cette épaisseur : l’intensité nécessaire est sous la plage de ce diamètre (arc instable, collages).':'Trop petit pour cette épaisseur : l’intensité nécessaire dépasse ce que ce diamètre supporte (surchauffe, fusion de l’électrode ou du fil).'}
+}else v='Meilleur compromis pour cette épaisseur : bon équilibre entre stabilité de l’arc et apport de chaleur.';
+$('dl').textContent=p.dl;
+$('dia').innerHTML=d.dm.map(function(x){return '<button type="button" data-d="'+x[0]+'" aria-pressed="'+(x[0]===s)+'">'+f1(x[0])+' mm'+(x[0]===rec?'<small>conseillé</small>':'')+'</button>'}).join('');
+$('verdict').textContent=v;$('verdict').className='verdict'+(warn?' warn':'');
+$('tv').textContent=f1(t)+' mm';
+$('amps').textContent=lo+' – '+hi;
+$('fill').style.left=(lo/p.gm*100)+'%';$('fill').style.width=((hi-lo)/p.gm*100)+'%';
+$('ticks').innerHTML=[0,1,2,3].map(function(i){return '<span>'+Math.round(p.gm*i/3)+(i==3?' A':'')+'</span>'}).join('');
+$('grid').innerHTML=p.h.map(function(h,i){return [h,cells[i]]}).concat(d.i).map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
+$('head').innerHTML='<tr><th>Ép. (mm)</th><th>Intensité (A)</th>'+p.h.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>';
+$('rows').innerHTML=d.r.map(function(x){return '<tr'+(x===n?' class="on"':'')+'><td>'+f1(x[0])+'</td><td>'+x[1]+' – '+x[2]+'</td>'+x.slice(3).map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('');
+Array.prototype.forEach.call($('mats').children,function(b){b.setAttribute('aria-pressed',b.dataset.m===mat)});
+}
+function setProc(k){
+pr=k;dsel=null;var p=P[k],s=$('t');mat=Object.keys(p.m)[0];
+s.min=p.a[0];s.max=p.a[1];s.step=p.a[2];s.value=p.a[3];
+$('mats').innerHTML='';
+Object.keys(p.m).forEach(function(m){var b=document.createElement('button');b.type='button';b.dataset.m=m;b.textContent=p.m[m].n;b.onclick=function(){mat=m;dsel=null;draw()};$('mats').appendChild(b)});
+Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.p===k)});
+S.innerHTML='';
+FD[k].forEach(function(f,i){var o=document.createElement('option');o.value=i;o.textContent=f[0];S.appendChild(o)});
+showDef();draw();renderEx();
+}
+Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.p=k;b.textContent=P[k].n;b.onclick=function(){setProc(k)};$('tabs').appendChild(b)});
+$('dia').onclick=function(e){var b=e.target.closest('button');if(b){dsel=parseFloat(b.dataset.d);draw()}};
+// exercices : [titre, niveau, matériau, épaisseur, objectif, déroulé, à contrôler]
+var EX={
+tig:[
+['Allumer l’arc et tenir un bain','Débutant','acier',2,'Obtenir un bain rond et stable, puis le déplacer en ligne droite, sans apport.',['Dégraisser et brosser une chute d’acier de 2 mm.','Affûter l’électrode en pointe, dans le sens de la longueur.','Amorcer en HF ou en lift arc, arc court (2 à 3 mm), torche inclinée de 15°.','Attendre un bain d’environ 6 mm de large, puis avancer en gardant cette largeur.','Tracer 100 mm, puis couper l’arc en laissant le post-gaz protéger la fin du cordon.'],['Largeur du bain constante','Aucun contact entre l’électrode et la pièce','Cordon brillant, sans zone noire']],
+['Cordon avec baguette','Débutant','acier',2,'Apporter du métal avec régularité tout en avançant.',['Même préparation que l’exercice précédent.','Baguette Ø 2,0 mm, inclinée d’environ 15° par rapport à la pièce.','Former le bain, puis toucher son bord avant avec la baguette.','Retirer la baguette sans quitter la zone de gaz, avancer d’un petit pas, recommencer.','Tracer 150 mm à rythme régulier.'],['Ondulations régulières et espacées de façon égale','Surépaisseur d’environ 1 mm','Pas de caniveau, pas de baguette collée']],
+['Angle intérieur en T','Intermédiaire','acier',3,'Fondre les deux pièces à égalité et obtenir une gorge régulière.',['Pointer deux plaques en T, un point à chaque extrémité.','Incliner la torche d’environ 45° entre les deux tôles.','Former un bain qui touche les deux plaques, puis apporter la baguette au fond de l’angle.','Avancer en gardant le bain bien centré.'],['Pieds du cordon fondus des deux côtés','Gorge régulière sur toute la longueur','Pas de caniveau sur la plaque verticale']],
+['Bout à bout en inox fin','Intermédiaire','inox',1.5,'Souder sans percer et garder un cordon propre, non oxydé.',['Dégraisser à l’acétone, brosser avec une brosse inox dédiée.','Pointer tous les 20 à 30 mm avec un petit jeu constant.','Souder à intensité modérée, vitesse régulière, arc court.','Allonger le post-gaz et rester au-dessus du cordon jusqu’à sa fin.'],['Cordon de couleur paille à bleu clair (gris ou noir : trop de chaleur ou protection insuffisante)','Aucun perçage','Déformation limitée']],
+['Aluminium en courant alternatif','Avancé','alu',3,'Maîtriser le nettoyage et l’apport en AC.',['Brosser l’aluminium avec une brosse inox dédiée, puis dégraisser.','Régler l’AC avec une balance d’environ 70 % en pénétration, électrode à bout arrondi.','Former un bain brillant : la zone de nettoyage autour du bain doit rester fine.','Apporter la baguette par petits gestes réguliers, sans la sortir du gaz.','Souder 150 mm sans pause.'],['Bain brillant, sans voile gris','Zone de nettoyage fine et régulière','Pas de porosités ni d’inclusions']]
+],
+mig:[
+['Régler l’arc sur une chute','Débutant','alu',3,'Trouver ensemble la tension et la vitesse de fil pour un arc stable.',['Vérifier la gaine, les galets et le débit de gaz.','Partir de l’abaque et tracer un cordon d’essai de 100 mm.','Si le fil colle ou patine, monter la tension ; s’il fond avant la pièce, la baisser.','Écouter l’arc : un bruit régulier indique un bon réglage.','Noter les réglages retenus.'],['Arc stable et régulier','Peu ou pas de projections','Fil qui avance sans à-coups']],
+['Cordon à plat, torche poussée','Débutant','alu',4,'Garder un angle et une vitesse constants.',['Brosser la pièce juste avant le soudage.','Incliner la torche de 10 à 15° en poussant vers l’avant.','Garder 10 à 15 mm d’extension de fil.','Avancer à vitesse régulière sur 150 mm.'],['Cordon de largeur constante','Pas de porosités','Pas de caniveau']],
+['Angle intérieur en T','Intermédiaire','alu',5,'Fondre les deux pièces et garder une gorge régulière.',['Pointer le T aux extrémités.','Torche à environ 45° entre les tôles, légèrement poussée.','Viser le fond de l’angle sans s’attarder sur une pièce.','Souder sans interruption, en vous plaçant pour voir tout le cordon.'],['Pieds du cordon fondus des deux côtés','Gorge régulière','Pas de manque de fusion']],
+['Bout à bout chanfreiné','Avancé','alu',8,'Souder une pièce épaisse en plusieurs passes.',['Chanfreiner à 60° au total, avec un petit talon.','Pointer avec un jeu de 1 à 2 mm.','Faire la passe de fond sans balayage, puis les passes de remplissage.','Brosser entre les passes.','Finir par une passe légèrement bombée.'],['Pénétration visible à l’envers','Aucun manque de fusion sur les flancs','Passe de finition régulière']]
+],
+mag:[
+['Régler tension et vitesse de fil','Débutant','acier',2,'Trouver un réglage qui donne un arc stable.',['Mettre le fil en place, régler les galets et le débit de gaz.','Partir de l’abaque et tracer un cordon d’essai sur une chute.','Écouter l’arc : un crépitement régulier, comme de la friture, indique un bon réglage.','Ajuster la tension par petits pas, puis la vitesse du fil.','Noter le réglage obtenu.'],['Arc stable','Peu de projections','Cordon régulier']],
+['Cordon à plat','Débutant','acier',3,'Garder angle, distance et vitesse constants.',['Pièce propre, masse bien serrée.','Torche inclinée de 10 à 15°, extension de fil de 10 à 15 mm.','Souder 150 mm en suivant le bain.','Garder la même vitesse du début à la fin.'],['Largeur constante','Pas de porosités','Pas de caniveau']],
+['Angle intérieur en T','Intermédiaire','acier',4,'Souder les deux pièces à égalité et obtenir une gorge régulière.',['Pointer en T, un point à chaque extrémité.','Torche à environ 45° entre les tôles, avec 10 à 15° d’inclinaison.','Viser le fond de l’angle et avancer régulièrement.','Pour une gorge plus grande, faire un léger balayage en triangle.'],['Pieds du cordon fondus des deux côtés','Gorge régulière','Pas de caniveau']],
+['Inox sans oxydation','Intermédiaire','inox',3,'Souder l’inox en gardant un cordon propre.',['Dégraisser et utiliser une brosse inox dédiée.','Régler avec le fil ER316L et le gaz argon + 2 % CO₂.','Souder à vitesse régulière, sans trop chauffer.','Laisser refroidir sous la protection du gaz, puis brosser.'],['Cordon de couleur paille à bleu clair','Pas de projections collées','Pas de déformation importante']],
+['Bout à bout chanfreiné en plusieurs passes','Avancé','acier',8,'Souder une pièce épaisse en maîtrisant les passes successives.',['Chanfreiner à 60° au total, avec un talon de 1 à 2 mm.','Pointer avec un jeu de 2 mm.','Faire la passe de fond sans balayage, puis les passes de remplissage.','Brosser entre les passes.','Finir par une passe plate.'],['Pénétration visible à l’envers','Pas de manque de fusion sur les flancs','Passe de finition régulière']]
+],
+mma:[
+['Amorçage de l’arc','Débutant','rutile',3,'Amorcer sans coller et tenir un arc court.',['Choisir une électrode Ø 2,5 mm.','Frotter l’électrode sur la plaque comme une allumette, puis la relever de 2 à 3 mm.','Garder une longueur d’arc proche du diamètre de l’âme.','Faire 10 amorçages de suite sans coller.','Éteindre l’arc en relevant doucement l’électrode.'],['Pas d’électrode collée','Arc stable','Longueur d’arc régulière']],
+['Cordon droit','Débutant','rutile',3,'Tracer un cordon régulier avec un arc court.',['Incliner l’électrode de 10 à 20° dans le sens d’avance.','Avancer au rythme de la fusion de l’électrode, en suivant le bain.','Tracer 150 mm, puis piquer et brosser le laitier.','Mesurer la largeur et la hauteur du cordon.'],['Largeur constante','Cordon sans trous ni piqûres','Laitier qui se détache facilement']],
+['Cordon avec balayage','Intermédiaire','rutile',4,'Élargir le cordon en gardant un bain contrôlé.',['Faire un petit zigzag ou un croissant de 2 à 3 fois le diamètre de l’âme.','Marquer un temps d’arrêt sur les bords pour éviter le caniveau.','Garder la même vitesse d’avance.','Piquer et brosser le laitier.'],['Ondulations régulières','Pas de caniveau sur les bords','Pas d’inclusions de laitier']],
+['Angle intérieur en T','Intermédiaire','rutile',5,'Souder deux plaques en T avec une gorge régulière.',['Pointer en T.','Incliner l’électrode d’environ 45° entre les plaques.','Tirer l’électrode dans l’angle avec un petit balayage.','Piquer et brosser, puis contrôler la gorge.'],['Pieds du cordon fondus des deux côtés','Gorge régulière','Laitier bien éliminé']],
+['Multi-passes en électrode basique','Avancé','basique',8,'Souder une pièce épaisse en plusieurs passes avec une électrode basique.',['Étuver les électrodes à environ 300 °C avant usage.','Chanfreiner à 60° au total, avec un talon.','Faire la passe de fond avec un arc très court, puis le remplissage.','Piquer et brosser soigneusement entre chaque passe.','Finir par une passe plate.'],['Pas de porosités','Pas d’inclusions de laitier entre les passes','Pénétration visible à l’envers']]
+]};
+function li2(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')}
+function renderEx(){
+$('exlist').innerHTML='<p class="note" style="margin-top:0">Exercices '+P[pr].n+', du plus simple au plus difficile. Faites chaque exercice sur des chutes avant de passer au suivant.</p>'+EX[pr].map(function(e,i){return '<details class="ex"><summary>'+(i+1)+'. '+e[0]+' <span class="note">('+e[1]+')</span></summary><p><b>Objectif :</b> '+e[4]+'</p><h4>Déroulé</h4><ol>'+li2(e[5])+'</ol><h4>À contrôler</h4><ul>'+li2(e[6])+'</ul><button type="button" class="ld" data-i="'+i+'">Charger les réglages ('+P[pr].m[e[2]].n+', '+f1(e[3])+' mm)</button></details>'}).join('');
+}
+$('exlist').onclick=function(e){var b=e.target.closest('button.ld');if(!b)return;var x=EX[pr][b.dataset.i];mat=x[2];dsel=null;$('t').value=x[3];draw();$('tabs').scrollIntoView()};
+$('exbtn').onclick=function(){var o=$('expanel').hidden;$('expanel').hidden=!o;this.setAttribute('aria-expanded',o)};
+function vkey(t){t=t.toLowerCase();if(/^.lectrode/.test(t))return '';return /porosit/.test(t)?'poro':/tungst/.test(t)?'tung':/laitier/.test(t)?'lait':/noir|color|oxyd/.test(t)?'oxyd':/manque/.test(t)?'pen':/caniveau/.test(t)?'cani':/per.age|effondr/.test(t)?'perc':/fissure/.test(t)?'fiss':/projection/.test(t)?'proj':/bomb/.test(t)?'bomb':/form/.test(t)?'defo':''}
+function sv(inner,al,cap){return '<svg viewBox="0 0 240 100" role="img" aria-label="'+al+'">'+inner+'</svg><p class="note">'+cap+'</p>'}
+var PL='<rect class="pl" x="10" y="40" width="100" height="30"/><rect class="pl" x="130" y="40" width="100" height="30"/>';
+var WD='<path class="wd" d="M110 40Q120 31 130 40V70H110Z"/>';
+var TP='<rect class="pl" x="10" y="10" width="220" height="32"/><rect class="pl" x="10" y="58" width="220" height="32"/>';
+var VIS={
+poro:sv(PL+WD+'<circle class="df" cx="115" cy="50" r="2.8"/><circle class="df" cx="123" cy="57" r="2.2"/><circle class="df" cx="118" cy="64" r="2"/><circle class="df" cx="125" cy="47" r="1.8"/>','Coupe d’un joint avec porosités','Coupe du joint : des bulles de gaz (en orange) restent piégées dans le cordon.'),
+tung:sv(PL+WD+'<path class="dk" d="M114 49l4-2 2 4-4 2z"/><path class="dk" d="M122 60l3-2 2 3-3 2z"/>','Coupe d’un joint avec inclusions de tungstène','Coupe du joint : de petits fragments de tungstène (en noir) sont tombés dans le bain.'),
+lait:sv(PL+WD+'<ellipse class="df" cx="120" cy="54" rx="8" ry="2.5"/>','Coupe d’un joint avec laitier piégé','Coupe du joint : du laitier (en orange) reste coincé entre deux passes.'),
+pen:sv(PL+'<path class="wd" d="M110 40Q120 31 130 40V54H110Z"/><rect class="dl" x="110" y="54" width="20" height="16" stroke-dasharray="3 2"/>','Coupe d’un joint avec manque de pénétration','Coupe du joint : le cordon ne descend pas jusqu’au fond. La zone orange en pointillés n’est pas fondue.'),
+cani:sv(PL+WD+'<path class="df" d="M104 40L110 40L107 47Z"/><path class="df" d="M130 40L136 40L133 47Z"/>','Coupe d’un joint avec caniveau','Coupe du joint : une rainure (en orange) se creuse dans la pièce, au bord du cordon.'),
+perc:sv(PL+'<path class="wd" d="M110 40Q120 31 130 40V70Q120 92 110 70Z"/><path class="dl" d="M110 70Q120 92 130 70"/>','Coupe d’un joint avec effondrement du bain','Coupe du joint : le métal pend sous la pièce (en orange). Si le bain tombe, la tôle est percée.'),
+fiss:sv(PL+WD+'<path class="dl" d="M120 36L117 47L123 56L118 68"/>','Coupe d’un joint avec fissure','Coupe du joint : une fissure (en orange) traverse le cordon, souvent à partir du cratère de fin.'),
+bomb:sv(PL+'<path class="wd" d="M108 40Q120 8 132 40Z"/>','Coupe d’un cordon bombé et étroit','Coupe du joint : le cordon est étroit et très bombé, posé sur la pièce sans bien mouiller les bords.'),
+proj:sv(TP+'<rect class="wd" x="10" y="42" width="220" height="16" rx="8"/><circle class="df" cx="34" cy="32" r="2.2"/><circle class="df" cx="70" cy="26" r="1.6"/><circle class="df" cx="108" cy="34" r="2.4"/><circle class="df" cx="150" cy="28" r="1.8"/><circle class="df" cx="196" cy="34" r="2.2"/><circle class="df" cx="48" cy="68" r="1.8"/><circle class="df" cx="92" cy="72" r="2.4"/><circle class="df" cx="134" cy="66" r="1.6"/><circle class="df" cx="176" cy="72" r="2.2"/>','Vue du dessus d’un cordon avec projections','Vue du dessus : des billes de métal (en orange) sont collées de chaque côté du cordon.'),
+oxyd:sv(TP+'<rect x="10" y="42" width="57" height="16" fill="#d9b44a"/><rect x="67" y="42" width="57" height="16" fill="#6a7fd0"/><rect x="124" y="42" width="57" height="16" fill="#8a8a8a"/><rect x="181" y="42" width="49" height="16" fill="#222"/>','Vue du dessus d’un cordon oxydé, de la couleur paille au noir','Vue du dessus, de gauche à droite : paille, bleu clair, gris, noir. Paille et bleu clair sont acceptables ; gris puis noir signalent une protection insuffisante.'),
+defo:sv('<path class="dl2" d="M10 60H230"/><path class="dl" d="M10 66Q120 28 230 66"/>','Vue de côté d’une tôle déformée','Vue de côté : la tôle (en orange) gauchit par rapport à sa position d’origine (en pointillés).')
+};
+function showVis(t){$('dvph').href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent('défaut soudure '+P[pr].n+' '+t.split('(')[0])}
+$('t').oninput=draw;setProc('tig');
+</script>
+</body>
+</html>
